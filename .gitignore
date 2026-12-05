@@ -27,6 +27,7 @@ coverage/
 *.pyc
 venv/
 target/
+.pytest_cache/
 *.o
 *.obj
 .DS_Store

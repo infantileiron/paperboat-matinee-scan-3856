@@ -6,7 +6,7 @@ from fastapi.responses import JSONResponse
 from redis.exceptions import RedisError
 from sqlalchemy.exc import SQLAlchemyError
 
-from src import auth_api, datasets_api, reviews_api, runs_api
+from src import auth_api, checklists_api, datasets_api, reviews_api, runs_api
 from src.business.profile import PROFILE
 from src.middleware import login_quota, request_context
 from src.settings import PYTHON_VERSION, SEED_DEMO, redis
@@ -30,7 +30,7 @@ async def lifespan(app):
 app = FastAPI(title=PROFILE["title"], description=PROFILE["summary"], lifespan=lifespan)
 app.middleware("http")(login_quota)
 app.middleware("http")(request_context)
-for module in (auth_api, datasets_api, runs_api, reviews_api):
+for module in (auth_api, datasets_api, runs_api, reviews_api, checklists_api):
     app.include_router(module.router)
 
 
